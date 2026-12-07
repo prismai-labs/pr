@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prismai-labs.github.io/Prism-Ai/sitemap.xml

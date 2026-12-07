@@ -1,0 +1,59 @@
+name: Repository quality (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-checks:
+    name: Validate repository links and tooling
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check browser demo JavaScript syntax
+        run: node --check demo.js
+
+      - name: Check Chat + Studio preview JavaScript syntax
+        run: |
+          node --check js/api-connections.js
+          node --check js/mock-database.js
+          node --check js/auth-service.js
+          node --check js/ai-service.js
+          node --check js/landing.js
+          node --check js/login.js
+          node --check js/workspace.js
+
+      - name: Test Chat + Studio API endpoint safety
+        run: node tests/test_website_api_safety.mjs
+
+      - name: Test responsive site navigation
+        run: node tests/test_landing_navigation.mjs
+
+      - name: Test homepage motion and reduced-motion behavior
+        run: node tests/test_landing_motion.mjs
+
+      - name: Test demo rendering against hostile stored payloads
+        run: node tests/test_demo_hostile_payloads.mjs
+
+      - name: Test chat controls and conversation states
+        run: node tests/test_demo_chat_behavior.mjs
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Test repository checker
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate optional public quotes
+        run: python scripts/check_public_quotes.py
+
+      - name: Check local references
+        run: python scripts/check_repo.py
