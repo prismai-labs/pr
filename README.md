@@ -1,64 +1,56 @@
-<h1 align="center">Prism AI Web Workspace</h1>
+# Prism AI Web Workspace Entry Point
 
-<p align="center">
-  <strong>A React, TypeScript, and Vite browser workspace for exploring the Prism AI research and writing interface.</strong><br>
-  Part of <a href="https://github.com/clearcut-labs">Clearcut Labs</a>
-</p>
+This repository provides a small React, TypeScript, and Vite entry point for the canonical [Prism AI browser preview](https://clearcut-labs.github.io/Prism-Ai/browser-demo.html).
 
-<p align="center">
-  <a href="https://clearcut-labs.github.io/pr/"><img src="https://img.shields.io/badge/Live_Demo-Web_Workspace-0284c7?style=flat-square" alt="Web Demo"></a>
-  <a href="https://github.com/clearcut-labs/Prism-Ai"><img src="https://img.shields.io/badge/Desktop-Prism_AI_Windows-7c3aed?style=flat-square" alt="Prism AI Windows"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-10b981?style=flat-square" alt="Contributing"></a>
-</p>
+The browser experience is maintained in [Clearcut-Labs/Prism-Ai](https://github.com/Clearcut-Labs/Prism-Ai). This repository redirects visitors to that single canonical deployment rather than maintaining a second product implementation.
 
-<p align="center">
-  <a href="https://clearcut-labs.github.io/pr/">Live Demo</a> •
-  <a href="#quick-start">Quickstart</a> •
-  <a href="#available-scripts">Scripts</a> •
-  <a href="https://github.com/clearcut-labs/Prism-Ai">Prism AI (Windows)</a>
-</p>
+## Current status
 
----
+- **Purpose:** redirect and GitHub Pages entry point.
+- **Canonical browser experience:** [Prism AI browser demo](https://clearcut-labs.github.io/Prism-Ai/browser-demo.html).
+- **Windows product:** maintained and released separately in [Prism-Ai](https://github.com/Clearcut-Labs/Prism-Ai).
+- **The `prism-repo/` directory:** retained as an earlier bundled snapshot. It is not the source of truth and is not included in the current Vite redirect build. Do not edit it as a product change; update the canonical Prism AI repository instead.
+- **License:** this repository has no root-level license. Public visibility does not grant permission to reuse its contents. A repository-wide license decision is still required.
 
-## Scope & Ecosystem
+## Local development
 
-| This Repository | Related Clearcut Labs Projects |
-| --- | --- |
-| Browser UI & static deployment (React + TypeScript + Vite) | **[Prism AI](https://github.com/clearcut-labs/Prism-Ai)** owns the Windows release and product handbook |
-| Local web development & build scripts | **[Prism Docs](https://github.com/clearcut-labs/prism-docs)** indexes all maintained guides |
-
-> Changes here do **not** update the packaged Windows applications.
-
----
-
-## Quick Start
+Requires Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/clearcut-labs/pr.git
+git clone https://github.com/Clearcut-Labs/pr.git
 cd pr
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+Open `http://127.0.0.1:3000/pr/`. The page redirects to the canonical browser preview. The Vite development server binds to loopback rather than exposing itself to the local network.
 
----
+## Checks and production build
 
-## Available Scripts
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-<details open>
-  <summary><strong>Development & Build Commands</strong></summary>
+The production build is written to `dist/` with the GitHub Pages base path `/pr/`. GitHub Actions builds the site and deploys the artifact to Pages. Pull requests run the build checks but do not deploy.
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server on port `3000` |
-| `npm run build` | Build production assets for static hosting |
-| `npm run preview` | Preview the production build locally |
+## Architecture
 
-</details>
+```text
+pr/
+├── src/                     # Small React redirect and fallback page
+├── index.html               # Canonical redirect metadata and Vite entry
+├── vite.config.ts           # Vite configuration for /pr/
+├── .github/workflows/       # Pages build, validation, and deployment
+└── prism-repo/              # Retained historical snapshot; not built or served
+```
 
----
+## Related documentation
 
-<p align="center">
-  <sub>Maintained by <a href="https://github.com/clearcut-labs">Clearcut Labs</a> · <a href="https://github.com/clearcut-labs/prism-zero">Prism Zero</a> · <a href="https://github.com/clearcut-labs/prism-git-panic">Prism Git Panic</a></sub>
-</p>
+- [Prism AI README](https://github.com/Clearcut-Labs/Prism-Ai)
+- [Prism AI browser guide](https://github.com/Clearcut-Labs/Prism-Ai/blob/Main/docs/browser-demo.md)
+- [Clearcut Labs contribution guide](https://github.com/Clearcut-Labs/.github/blob/main/CONTRIBUTING.md)
+- [Clearcut Labs security policy](https://github.com/Clearcut-Labs/.github/blob/main/SECURITY.md)
+
+This repository does not provide a separate AI backend, hosted account system, or independent browser implementation.
